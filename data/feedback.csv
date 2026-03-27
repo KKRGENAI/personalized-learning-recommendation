@@ -1,0 +1,21 @@
+feedback_id,student_id,course_id,feedback_text,sentiment,helpful_rating,date
+F001,S001,PY101,"This course was amazing! The examples were very clear and I learned Python quickly. The instructor explained concepts in a simple way.",positive,5,2024-01-20
+F002,S001,DS101,"Good course on data science. The pandas exercises were helpful but I found some topics hard to follow. More examples would be great.",positive,4,2024-02-25
+F003,S002,WD101,"Excellent introduction to web development! I built my first website in just 2 weeks. Very practical and beginner-friendly.",positive,5,2024-01-18
+F004,S002,WD102,"React was challenging at first but the instructor breaks it down step by step. The projects helped me understand full-stack development.",positive,5,2024-02-22
+F005,S003,ML101,"One of the best ML courses I've taken. The TensorFlow labs were hands-on and really helped solidify the concepts.",positive,5,2024-01-28
+F006,S003,AI201,"Advanced topics were well covered. Computer vision section was excellent but NLP could use more depth.",positive,4,2024-03-10
+F007,S004,DA101,"Good for beginners. SQL exercises were very useful. I wish there were more real-world business cases.",positive,4,2024-01-30
+F008,S004,DS101,"A bit difficult without stronger programming background. The content is good but pace is fast for absolute beginners.",neutral,3,2024-02-28
+F009,S005,DO301,"This is exactly what I needed for DevOps skills. Kubernetes section is very detailed and the labs are excellent.",positive,5,2024-03-01
+F010,S006,PY101,"Great starting point for Python. I'm new to coding and this made it easy to understand. Looking forward to NLP courses.",positive,4,2024-02-10
+F011,S007,ML101,"Very thorough ML course. The statistics foundation helped me understand why algorithms work the way they do.",positive,5,2024-01-22
+F012,S009,DS201,"Excellent advanced course! Feature engineering section alone was worth the price. Highly recommend for serious data scientists.",positive,5,2024-01-18
+F013,S009,BI301,"Power BI dashboards are now my superpower at work! Very practical course with real business scenarios.",positive,5,2024-02-22
+F014,S011,CS101,"Solid cybersecurity foundations. The ethical hacking intro was eye-opening. I want to learn more about penetration testing.",positive,5,2024-01-12
+F015,S013,WF301,"Flask and Django explained side by side was very smart. Deployment section with Docker was the highlight.",positive,5,2024-03-05
+F016,S014,AI201,"Deep learning concepts are well explained. Transfer learning section was particularly useful for my Generative AI interests.",positive,5,2024-02-28
+F017,S015,AND101,"Perfect introduction to Android. Kotlin syntax was explained clearly and the mini-projects kept me engaged.",positive,4,2024-01-22
+F018,S012,DM101,"Good overview of digital marketing. SEO section was very practical. I started applying techniques the same day.",positive,4,2024-02-22
+F019,S008,WD101,"HTML and CSS are now clear to me! I want to learn more about JavaScript and making my websites interactive.",positive,4,2024-01-28
+F020,S010,PY101,"The course content is good but I'm struggling with the pace. I need more beginner-friendly resources before this one.",neutral,3,2024-03-08

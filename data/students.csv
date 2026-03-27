@@ -1,0 +1,16 @@
+student_id,name,age,email,interests,skill_level,preferred_language,learning_style,completed_courses,performance_score
+S001,Arjun Sharma,19,arjun@example.com,"Python,Machine Learning,Data Science",beginner,English,visual,"PY101,DS101",72.5
+S002,Priya Reddy,21,priya@example.com,"Web Development,JavaScript,React",intermediate,English,reading,"WD101,WD102,JS201",85.0
+S003,Rahul Verma,20,rahul@example.com,"AI,Deep Learning,Computer Vision",intermediate,English,hands-on,"PY101,ML101,AI201",78.3
+S004,Sneha Patel,22,sneha@example.com,"Data Analytics,SQL,Power BI",beginner,English,visual,"DA101",65.0
+S005,Vikram Singh,23,vikram@example.com,"Cloud Computing,DevOps,Docker",advanced,English,hands-on,"CC101,CC201,DO301",91.2
+S006,Ananya Iyer,18,ananya@example.com,"Python,NLP,Text Analysis",beginner,English,reading,"PY101",60.5
+S007,Kiran Kumar,24,kiran@example.com,"Machine Learning,Statistics,R",intermediate,English,visual,"ML101,ST201",80.0
+S008,Deepa Nair,20,deepa@example.com,"Web Development,CSS,UI/UX",beginner,English,visual,"WD101",70.0
+S009,Suresh Babu,25,suresh@example.com,"Data Science,Python,Tableau",advanced,English,hands-on,"PY101,DS101,DS201,BI301",88.5
+S010,Meera Krishnan,19,meera@example.com,"AI,Robotics,IoT",beginner,English,hands-on,"PY101",55.0
+S011,Aditya Joshi,22,aditya@example.com,"Cybersecurity,Networking,Linux",intermediate,English,reading,"CS101,NW201",76.8
+S012,Lakshmi Devi,21,lakshmi@example.com,"Digital Marketing,SEO,Content",beginner,English,visual,"DM101",68.0
+S013,Rajesh Nayak,26,rajesh@example.com,"Machine Learning,Python,Flask",advanced,English,hands-on,"PY101,ML101,ML201,WF301",93.0
+S014,Kavitha Rao,20,kavitha@example.com,"Generative AI,Prompt Engineering,LLMs",intermediate,English,reading,"PY101,AI201",82.5
+S015,Nikhil Tiwari,23,nikhil@example.com,"Android Development,Kotlin,Java",intermediate,English,hands-on,"AND101,AND201",79.0

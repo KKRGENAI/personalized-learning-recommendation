@@ -1,0 +1,24 @@
+course_id,title,category,difficulty,duration_hours,rating,description,skills_covered,prerequisites,instructor,price_usd
+PY101,Python for Beginners,Programming,beginner,20,"4.8","Complete beginner's guide to Python programming with hands-on projects","Python,Variables,Loops,Functions,OOP","None","Dr. Ramesh Kumar",0
+DS101,Introduction to Data Science,Data Science,beginner,30,"4.7","Learn the fundamentals of data science with real-world datasets","Pandas,NumPy,Data Visualization,Statistics","PY101","Prof. Sunita Rao",49
+ML101,Machine Learning Fundamentals,AI/ML,intermediate,40,"4.9","Understand core ML algorithms with TensorFlow and Scikit-Learn","Linear Regression,Classification,Clustering,Neural Networks","PY101,DS101","Dr. Anil Mehta",79
+WD101,Web Development Basics,Web Development,beginner,25,"4.6","Build your first website with HTML, CSS, and JavaScript","HTML5,CSS3,JavaScript,Responsive Design","None","Pradeep Sharma",0
+AI201,Artificial Intelligence Advanced,AI/ML,intermediate,50,"4.8","Deep dive into AI including computer vision and NLP","Deep Learning,CNN,RNN,Transfer Learning","ML101","Dr. Kavya Nair",99
+DS201,Advanced Data Science,Data Science,advanced,60,"4.9","Master data science with advanced statistical modeling and ML pipelines","Feature Engineering,Model Tuning,MLflow,Deployment","DS101,ML101","Prof. Vijay Singh",129
+WD102,React & Node.js Full Stack,Web Development,intermediate,45,"4.7","Build full-stack web applications with React and Node.js","React,Node.js,Express,REST API,MongoDB","WD101","Ankit Gupta",89
+JS201,JavaScript Advanced,Programming,intermediate,35,"4.6","Advanced JavaScript including ES6+, async programming, and frameworks","ES6,Promises,Async/Await,TypeScript","WD101","Sneha Kapoor",69
+CC101,Cloud Computing Basics,Cloud,beginner,30,"4.7","Introduction to cloud services with AWS and Azure","AWS,Azure,Cloud Architecture,Storage","None","Rajesh Verma",59
+CC201,AWS Solutions Architect,Cloud,intermediate,55,"4.8","Prepare for AWS certification with hands-on labs","EC2,S3,Lambda,VPC,RDS","CC101","Meera Krishnan",119
+DO301,DevOps and CI/CD,DevOps,advanced,50,"4.9","Master DevOps practices with Docker, Kubernetes, and Jenkins","Docker,Kubernetes,Jenkins,Git,CI/CD","CC101","Vikrant Joshi",139
+DA101,Data Analytics with Excel & SQL,Data Analytics,beginner,25,"4.5","Analyze data using Excel, SQL, and basic visualization","Excel,SQL,Data Cleaning,Pivot Tables","None","Rekha Devi",39
+BI301,Business Intelligence with Power BI,Data Analytics,advanced,40,"4.8","Create professional dashboards and reports with Power BI","Power BI,DAX,Data Modeling,KPIs","DA101,DS101","Suresh Naidu",109
+NLP301,Natural Language Processing,AI/ML,advanced,45,"4.9","Build NLP applications with SpaCy, BERT, and Transformers","SpaCy,BERT,Text Classification,Sentiment Analysis","ML101,AI201","Dr. Lakshmi Prasad",119
+GEN401,Generative AI & LLMs,AI/ML,advanced,40,"5.0","Master Generative AI with OpenAI, LangChain, and Hugging Face","GPT,LangChain,RAG,Fine-tuning,Prompt Engineering","AI201","Dr. Krishnarao Reddy",149
+ST201,Statistics for Data Science,Mathematics,intermediate,30,"4.6","Applied statistics for ML and data science","Probability,Hypothesis Testing,Regression,ANOVA","PY101","Prof. Ananya Sharma",59
+CS101,Cybersecurity Fundamentals,Security,beginner,30,"4.7","Learn cybersecurity basics, ethical hacking concepts, and network security","Network Security,Firewalls,Encryption,OWASP","None","Ravi Teja",69
+NW201,Network Administration,Networking,intermediate,40,"4.5","Configure and manage enterprise networks","TCP/IP,Routing,Switching,Firewalls","CS101","Srinivas Murthy",89
+AND101,Android Development Basics,Mobile,beginner,35,"4.6","Build Android apps from scratch with Kotlin","Kotlin,Android Studio,Activities,XML","None","Naveen Reddy",59
+AND201,Advanced Android Development,Mobile,intermediate,50,"4.8","Advanced Android with Jetpack Compose and MVVM","Jetpack Compose,ViewModel,Room,Retrofit","AND101","Naveen Reddy",99
+DM101,Digital Marketing Essentials,Marketing,beginner,20,"4.5","Complete guide to digital marketing channels and strategies","SEO,SEM,Social Media,Email Marketing,Analytics","None","Pooja Kumari",39
+WF301,Flask & Django Web Frameworks,Web Development,advanced,45,"4.8","Build production-ready Python web apps with Flask and Django","Flask,Django,REST APIs,PostgreSQL,Deployment","PY101,WD101","Dr. Ramesh Kumar",109
+ML201,ML Model Deployment,AI/ML,advanced,40,"4.9","Deploy ML models to production using Docker and cloud services","Model Serving,FastAPI,Docker,MLOps,Monitoring","ML101,DS201","Dr. Anil Mehta",129

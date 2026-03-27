@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Submit Feedback{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="max-width:760px;">
+
+  <h2 class="fw-bold mb-2"><i class="bi bi-chat-left-text text-teal me-2"></i>Course Feedback</h2>
+  <p class="text-muted mb-4">Share your experience — our AI analyses your feedback to improve recommendations.</p>
+
+  {% if submitted %}
+  <!-- ── Result Card ──────────────────────────────────────────────────────── -->
+  <div class="card p-4 mb-4">
+    <h5 class="fw-bold mb-3 text-teal"><i class="bi bi-cpu me-2"></i>AI Sentiment Analysis Result</h5>
+
+    <div class="p-3 rounded mb-3" style="background:#0d1117;font-style:italic;">
+      "{{ feedback_text }}"
+    </div>
+
+    <div class="row g-3">
+      <div class="col-sm-4 text-center">
+        <div class="card p-3
+          {% if sentiment_result.sentiment == 'positive' %}bg-success bg-opacity-10
+          {% elif sentiment_result.sentiment == 'negative' %}bg-danger bg-opacity-10
+          {% else %}bg-secondary bg-opacity-10{% endif %}">
+          <div class="fs-2">
+            {% if sentiment_result.sentiment == 'positive' %}😊
+            {% elif sentiment_result.sentiment == 'negative' %}😞
+            {% else %}😐{% endif %}
+          </div>
+          <div class="fw-bold text-capitalize
+            {% if sentiment_result.sentiment == 'positive' %}text-success
+            {% elif sentiment_result.sentiment == 'negative' %}text-danger
+            {% else %}text-muted{% endif %}">
+            {{ sentiment_result.sentiment }}
+          </div>
+          <div class="small text-muted">Sentiment</div>
+        </div>
+      </div>
+      <div class="col-sm-4 text-center">
+        <div class="card p-3 bg-teal-subtle">
+          <div class="fs-2 fw-bold text-teal">{{ (sentiment_result.score * 100) | int }}%</div>
+          <div class="small text-muted">Sentiment Score</div>
+        </div>
+      </div>
+      <div class="col-sm-4 text-center">
+        <div class="card p-3" style="background:rgba(180,136,241,.1)">
+          <div class="fs-5 text-purple fw-bold">{{ sentiment_result.keywords | length }}</div>
+          <div class="small text-muted">Keywords Found</div>
+          <div class="d-flex flex-wrap gap-1 justify-content-center mt-1">
+            {% for kw in sentiment_result.keywords[:4] %}
+            <span class="badge bg-secondary small">{{ kw }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 text-center">
+      <a href="/feedback" class="btn btn-kkr me-2">Submit Another</a>
+      <a href="/" class="btn btn-outline-kkr">Back to Home</a>
+    </div>
+  </div>
+
+  {% else %}
+  <!-- ── Feedback Form ────────────────────────────────────────────────────── -->
+  <div class="card p-4">
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label text-muted small">Select Student</label>
+        <select name="student_id" class="form-select bg-dark text-light border-secondary" required>
+          <option value="">-- Choose your profile --</option>
+          {% for s in students %}
+          <option value="{{ s.student_id }}">{{ s.name }} ({{ s.student_id }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label text-muted small">Select Course</label>
+        <select name="course_id" class="form-select bg-dark text-light border-secondary" required>
+          <option value="">-- Choose a course --</option>
+          {% for c in courses %}
+          <option value="{{ c.course_id }}">{{ c.title }} ({{ c.course_id }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label text-muted small">Your Feedback</label>
+        <textarea name="feedback_text" class="form-control bg-dark text-light border-secondary"
+                  rows="4" placeholder="Describe your experience with this course…" required></textarea>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label text-muted small">How helpful was this course? (1–5)</label>
+        <input type="range" class="form-range" min="1" max="5" step="1"
+               name="helpful_rating" id="ratingSlider" value="3" />
+        <div class="text-center text-yellow fw-bold" id="ratingDisplay">3 ★</div>
+      </div>
+
+      <button type="submit" class="btn btn-kkr w-100 py-2">
+        <i class="bi bi-send me-2"></i>Submit &amp; Analyse Sentiment
+      </button>
+    </form>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const slider  = document.getElementById('ratingSlider');
+const display = document.getElementById('ratingDisplay');
+if (slider) {
+  slider.addEventListener('input', () => {
+    display.textContent = slider.value + ' ★';
+  });
+}
+</script>
+{% endblock %}

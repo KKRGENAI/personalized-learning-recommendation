@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Recommendations — {{ result.student.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- ── Breadcrumb ──────────────────────────────────────────────────────── -->
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/" class="text-teal">Home</a></li>
+      <li class="breadcrumb-item">
+        <a href="/dashboard/{{ result.student.student_id }}" class="text-teal">Dashboard</a>
+      </li>
+      <li class="breadcrumb-item active text-muted">Recommendations</li>
+    </ol>
+  </nav>
+
+  <!-- ── Header ────────────────────────────────────────────────────────────── -->
+  <div class="card p-4 mb-4" style="background:linear-gradient(135deg,rgba(25,180,188,.1),rgba(180,136,241,.1));">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <h1 class="fw-bold mb-2">
+          <i class="bi bi-stars text-yellow me-2"></i>
+          Hi {{ result.student.name.split()[0] }}, here are your picks!
+        </h1>
+        <p class="text-muted mb-2">{{ result.message }}</p>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge
+            {% if result.performance_tier == 'high' %}bg-success
+            {% elif result.performance_tier == 'medium' %}badge-intermediate
+            {% else %}badge-beginner{% endif %} px-3 py-2">
+            <i class="bi bi-trophy me-1"></i>
+            {{ result.performance_tier | capitalize }} Performer
+          </span>
+          <span class="badge bg-teal-subtle text-teal px-3 py-2">
+            {{ result.student.skill_level | capitalize }} Level
+          </span>
+        </div>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <div class="text-muted small">Performance Score</div>
+        <div class="display-3 fw-bold text-teal">{{ result.student.performance_score }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Score Legend ─────────────────────────────────────────────────────── -->
+  <div class="card p-3 mb-4">
+    <div class="row text-center">
+      <div class="col-4">
+        <div class="fw-bold text-teal small">NLP Score</div>
+        <div class="text-muted" style="font-size:.75rem;">Interest match (40%)</div>
+      </div>
+      <div class="col-4">
+        <div class="fw-bold text-purple small">CF Score</div>
+        <div class="text-muted" style="font-size:.75rem;">Similar students (35%)</div>
+      </div>
+      <div class="col-4">
+        <div class="fw-bold text-yellow small">Final Score</div>
+        <div class="text-muted" style="font-size:.75rem;">Combined ranking</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Recommendation Cards ────────────────────────────────────────────── -->
+  <div class="row g-4">
+    {% for rec in result.recommendations %}
+    <div class="col-lg-6">
+      <div class="card h-100 p-4">
+
+        <!-- Rank badge + Title -->
+        <div class="d-flex align-items-start gap-3 mb-3">
+          <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+               style="width:40px;height:40px;min-width:40px;
+                      background:linear-gradient(135deg,var(--kkr-teal),var(--kkr-purple));
+                      font-size:.9rem;">
+            #{{ rec.rank }}
+          </div>
+          <div class="flex-grow-1">
+            <h5 class="fw-bold mb-1">{{ rec.title }}</h5>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge bg-teal-subtle text-teal">{{ rec.category }}</span>
+              <span class="badge
+                {% if rec.difficulty == 'beginner' %}badge-beginner
+                {% elif rec.difficulty == 'intermediate' %}badge-intermediate
+                {% else %}badge-advanced{% endif %}">
+                {{ rec.difficulty }}
+              </span>
+              <span class="badge bg-secondary">
+                <i class="bi bi-clock me-1"></i>{{ rec.duration_hrs }}h
+              </span>
+            </div>
+          </div>
+          <div class="text-end">
+            <div class="text-yellow fw-bold fs-5">{{ rec.rating }}★</div>
+          </div>
+        </div>
+
+        <!-- Reason -->
+        <div class="p-3 rounded mb-3" style="background:rgba(25,180,188,.07);border-left:3px solid var(--kkr-teal)">
+          <small class="text-teal"><i class="bi bi-lightbulb me-1"></i>{{ rec.reason }}</small>
+        </div>
+
+        <!-- Scores -->
+        <div class="row g-2 mb-3">
+          <div class="col-4">
+            <div class="text-muted" style="font-size:.7rem;">NLP MATCH</div>
+            <div class="score-bar mt-1">
+              <div class="score-fill" style="width:{{ (rec.nlp_score * 100) | int }}%"></div>
+            </div>
+            <div class="small text-teal fw-bold">{{ (rec.nlp_score * 100) | int }}%</div>
+          </div>
+          <div class="col-4">
+            <div class="text-muted" style="font-size:.7rem;">CF SCORE</div>
+            <div class="score-bar mt-1" style="background:#30363d;">
+              <div class="score-fill" style="width:{{ (rec.cf_score * 100) | int }}%;background:linear-gradient(90deg,var(--kkr-purple),#B488F1)"></div>
+            </div>
+            <div class="small text-purple fw-bold">{{ (rec.cf_score * 100) | int }}%</div>
+          </div>
+          <div class="col-4">
+            <div class="text-muted" style="font-size:.7rem;">FINAL</div>
+            <div class="score-bar mt-1">
+              <div class="score-fill" style="width:{{ (rec.final_score * 100) | int }}%"></div>
+            </div>
+            <div class="small text-yellow fw-bold">{{ (rec.final_score * 100) | int }}%</div>
+          </div>
+        </div>
+
+        <!-- Instructor + enroll -->
+        <div class="d-flex justify-content-between align-items-center mt-auto">
+          <div class="small text-muted">
+            <i class="bi bi-person me-1"></i>{{ rec.instructor }}
+          </div>
+          <span class="badge bg-teal-subtle text-teal">
+            <i class="bi bi-check-circle me-1"></i>{{ rec.course_id }}
+          </span>
+        </div>
+
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- ── Actions ───────────────────────────────────────────────────────────── -->
+  <div class="text-center mt-5">
+    <a href="/feedback" class="btn btn-kkr px-5 py-2 me-3">
+      <i class="bi bi-chat-left-text me-2"></i>Submit Feedback
+    </a>
+    <a href="/api/recommend/{{ result.student.student_id }}" target="_blank"
+       class="btn btn-outline-kkr px-5 py-2">
+      <i class="bi bi-code-slash me-2"></i>View as JSON
+    </a>
+  </div>
+
+</div>
+{% endblock %}

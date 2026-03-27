@@ -1,0 +1,21 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Personalised Learning Recommendation System
+# KKR GenAI Innovations — https://kkrgenaiinnovations.com/
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Web Framework
+Flask==3.0.3
+
+# Data handling
+pandas==2.2.2
+numpy==1.26.4
+
+# Machine Learning / Collaborative Filtering
+tensorflow==2.16.1
+tensorflow-recommenders==0.7.3
+
+# Natural Language Processing
+spacy==3.7.4
+
+# Utilities
+scikit-learn==1.4.2
